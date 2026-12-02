@@ -4,14 +4,19 @@ name: publish
 # must match package.json's version, so a release is: bump the version in a
 # PR, merge it, then push the tag (git tag v0.1.0 && git push origin v0.1.0).
 # The package is published with provenance, which ties it to this workflow
-# run and this commit for anyone who installs it.
+# run and this commit for anyone who installs it. npm trusts this workflow
+# directly (Trusted Publishing: business-gateway/sdk-typescript, publish.yml,
+# environment npm), so there is no npm token: npm publish exchanges the run's
+# OIDC token for a short-lived publish credential. Renaming this file or the
+# environment breaks publishing until the trusted publisher on npmjs.com is
+# recreated to match.
 on:
   push:
     tags: ['v*']
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing and provenance
 
 jobs:
   publish:
@@ -33,5 +38,3 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
