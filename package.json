@@ -1,6 +1,6 @@
 {
   "name": "@businessgateway/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript client for the Business Gateway Peppol API: send and receive documents, validate, read events, verify webhooks.",
   "license": "MIT",
   "repository": {
